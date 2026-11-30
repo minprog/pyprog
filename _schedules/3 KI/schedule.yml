@@ -119,8 +119,8 @@ Oefentoets:
 # Classes intro
 'Week 6: Classes':
     '[icon:list-check] Overzicht': /modules_kort/classes
-    'Werkcollege: Queue': /werkcollege/classes_queue # basic datastructuur, encapsulation, init
-    'Werkcollege: Herhaling': /tentamen/herhaling
+    # 'Werkcollege: Queue': /werkcollege/classes_queue # basic datastructuur, encapsulation, init
+    # 'Werkcollege: Herhaling': /tentamen/herhaling
     '[icon:journal-code] Hoofdstuk 9': /boek/boek7
     # Videocollege: /opdrachten/classes/lecture
     Classes:
