@@ -1,0 +1,96 @@
+name: oefententamen
+exam: true
+files:
+    required:
+        oefententamen_deel_1.py: |
+            # Schrijf hier je code voor deel 1.
+            # Als je tussentoets al gehaald hebt: dit deel NIET maken!
+        oefententamen_deel_2.py: |
+            # Schrijf hier je code voor deel 2.
+            # Maak deze alleen als je de tussentoets gehaald hebt, of echt klaar met deel 1.
+buttons:
+    check: |
+        import ast
+
+        FORBIDDEN_METHODS = ['split', 'find', 'join', 'count']
+        FORBIDDEN_BUILTINS = ['sorted', 'min', 'max', 'abs', 'reversed']
+
+        def find_forbidden(src: str) -> list[str]:
+            """
+            Vindt aanroepen naar verboden string-methodes en builtins,
+            slicing, comprehensions en vermenigvuldigen met `*`.
+            Geeft een lijst met foutberichten, met per bericht de regel.
+            Geeft een lege lijst als er niks aan de hand is :)
+            """
+            results = []
+            lines = src.split("\n")
+
+            def line_of(node: ast.AST) -> str:
+                return lines[node.lineno - 1].strip()
+
+            class Visitor(ast.NodeVisitor):
+                def visit_Slice(self, node: ast.Slice):
+                    results.append(
+                        f"!! Je mag geen gebruik maken van slicing op het tentamen.\n"
+                        f"Bijvoorbeeld op regel {node.lineno}:\n{line_of(node)}"
+                    )
+                    self.generic_visit(node)
+
+                def visit_Call(self, node: ast.Call):
+                    if isinstance(node.func, ast.Name) and node.func.id in FORBIDDEN_BUILTINS:
+                        results.append(
+                            f"!! Je mag de builtin-functie `{node.func.id}` niet gebruiken.\n"
+                            f"Bijvoorbeeld op regel {node.lineno}:\n{line_of(node)}"
+                        )
+                    if isinstance(node.func, ast.Attribute) and node.func.attr in FORBIDDEN_METHODS:
+                        results.append(
+                            f"!! Je mag geen string-methodes zoals `{node.func.attr}` gebruiken.\n"
+                            f"Bijvoorbeeld op regel {node.lineno}:\n{line_of(node)}"
+                        )
+                    self.generic_visit(node)
+
+                def _comprehension(self, node: ast.AST):
+                    results.append(
+                        f"!! Je mag geen comprehensions gebruiken.\n"
+                        f"Bijvoorbeeld op regel {node.lineno}:\n{line_of(node)}"
+                    )
+                    self.generic_visit(node)
+
+                visit_ListComp = _comprehension
+                visit_SetComp = _comprehension
+                visit_DictComp = _comprehension
+                visit_GeneratorExp = _comprehension
+
+                def visit_BinOp(self, node: ast.BinOp):
+                    if isinstance(node.op, ast.Mult):
+                        results.append(
+                            f"!! Let op: vermenigvuldigen met strings (`*`) is niet toegestaan.\n"
+                            f"Controleer regel {node.lineno}:\n{line_of(node)}"
+                        )
+                    self.generic_visit(node)
+
+            Visitor().visit(ast.parse(src))
+            return results
+
+        with open('<filename>.py') as f:
+            code = f.read()
+        res = find_forbidden(code)
+        if res:
+            print()
+            print('\n\n'.join(res))
+            print()
+            print("\033[93mAls je twijfelt of de waarschuwing hierboven klopt en\nje denkt dat het gewoon mag, check met de docent.\033[0m")
+        else:
+            print("\nGeen verboden constructies gevonden, maar het is je eigen\n"
+                    "verantwoordelijkheid om alleen toegestane onderdelen te\ngebruiken.")
+    mypy: |
+        from mypy import api as mypy_api
+        mypy_api.run(['--strict', '<filename>.py'])[0]
+    doctest: |
+        import <filename>
+        import doctest
+        doctest.testmod(<filename>, verbose=True)
+check:
+    tool: checkpy
+    repo: minprog/python
+    args: oefententamen1
