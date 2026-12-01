@@ -87,9 +87,9 @@ Je moet (op tijd) aanwezig zijn én een goed resultaat inleveren om de punten te
 |  2   |      2--6 nov | Oefeningen strings      | Oefeningen transformaties |
 |  3   |     9--13 nov | Oefeningen lists        | Oefentoets                |
 |  4   |               | Tussentoets             |                           |
-|  5   |    16--20 nov | Oefeningen collections  | n.t.b.                    |
-|  6   | 30 nov--4 dec | Oefeningen classes      | n.t.b.                    |
-|  7   |     7--11 dec | Code reviews            | n.t.b.                    |
+|  5   |    16--20 nov | Oefeningen collections  | Oefeningen coll.funcs.    |
+|  6   | 30 nov--4 dec | Oefeningen classes      | Code optimaliseren        |
+|  7   |     7--11 dec | Testen met Cash         | Oefententamen             |
 |  8   |               | Tentamen                |                           |
 
 ## Huiswerk en deadlines
