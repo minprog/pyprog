@@ -12,6 +12,7 @@ buttons:
     check: |
         import ast
 
+
         FORBIDDEN_METHODS = ['split', 'find', 'join', 'count']
         FORBIDDEN_BUILTINS = ['sorted', 'min', 'max', 'abs', 'reversed']
 
