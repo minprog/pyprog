@@ -67,6 +67,7 @@ werkcolleges:
         tutorial_collections: 0.5
         tutorial_coll_functions: 0.5
         tutorial_classes_queue: 0.5
+        tutorial_cc: 0.5
         # r1: 0.5
         # Nog niet bepaald (n.t.b. in de studiewijzer):
         # ntb_1: 0.5
