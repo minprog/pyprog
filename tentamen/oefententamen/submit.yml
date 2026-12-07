@@ -1,5 +1,5 @@
 name: oefententamen
-exam: true
+type: practice
 files:
     required:
         oefententamen_deel_1.py: |
@@ -94,4 +94,4 @@ buttons:
 check:
     tool: checkpy
     repo: minprog/python
-    args: oefententamen1
+    args: oefententamen
