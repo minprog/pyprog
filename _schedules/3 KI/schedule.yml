@@ -160,6 +160,7 @@ Oefentoets:
 # ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 Oefententamen:
-    Oefententamen: '/tentamen/oefententamen'
+    Overzicht Tutorials: '/tutorials/overzicht'
+    # Oefententamen: '/tentamen/oefententamen'
 
 # ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

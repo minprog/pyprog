@@ -208,6 +208,7 @@ Module 14:
 
 # Oefententamen
 Oefententamen:
+    Overzicht Tutorials: /tutorials/overzicht
     Oefententamen: '/tentamen/oefententamen'
 
 # '[icon:puzzle] Big-O': /opdrachten/collections/big-o
