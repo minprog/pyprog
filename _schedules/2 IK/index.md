@@ -83,10 +83,10 @@ Dit is een indicatief overzicht van de oefeningen tijdens werkcolleges. Er zijn 
 |  9   | ma  | 26 okt | Oefeningen collections          |
 |  10  | ma  |  2 nov | Oefeningen collection functions |
 |  11  | ma  |  9 nov | Oefeningen classes (Queue)      |
-|  12  | ma  | 16 nov | Code reviews                    |
-|  13  | ma  | 23 nov | Oefeningen structures           |
+|  12  | ma  | 16 nov | Zelfwerk                        |
+|  13  | ma  | 23 nov | Code reviews                    |
 |  14  | ma  | 30 nov | Code reviews                    |
-|  15  | ma  |  7 dec | **Alleen vragenuur**            |
+|  15  | ma  |  7 dec | Oefententamen                   |
 |  16  |     |        | **Tentamenweek**                |
 
 ## Huiswerk en deadlines

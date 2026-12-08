@@ -81,6 +81,7 @@ tentamens:
 werkcolleges:
     show_progress: true
     type: points
+    maximum: 6
     submits:
         karel_1: 0.5
         karel_2: 0.5
