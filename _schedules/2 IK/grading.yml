@@ -95,6 +95,7 @@ werkcolleges:
         tutorial_zelfwerk: 0.5
         r1: 0.5
         r2: 0.5
+        oefententamen: 0.5
 
 module_3:
     show_progress: true
