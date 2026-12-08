@@ -12,5 +12,5 @@ Deel 1:
 Deel 2:
 
 - [Collections](exam_button:tutorial_collections)
-- [Collection functions](exam_button:tutorial_collection_functions)
+- [Collection functions](exam_button:tutorial_coll_functions)
 - [Classes (Queue)](exam_button:tutorial_classes_queue)
