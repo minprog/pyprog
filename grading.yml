@@ -66,6 +66,8 @@ grades:
     r1: *werkcollege
     r2: *werkcollege
 
+    oefententamen: *werkcollege
+
     # module 1
     boek1: *check
 
