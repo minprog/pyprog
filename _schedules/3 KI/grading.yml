@@ -191,9 +191,9 @@ challenges:
 oefentoetsen:
     show_overview: true
     submits:
-        checkup: 1
+        # checkup: 1
         oefentoets: 1
-        oefententamen1: 1
+        oefententamen: 1
 
 # tentamen-componenten: laatste telt doorgaans
 python:
