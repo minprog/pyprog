@@ -161,6 +161,6 @@ Oefentoets:
 
 Oefententamen:
     Overzicht Tutorials: '/tentamen/overzicht'
-    # Oefententamen: '/tentamen/oefententamen'
+    Oefententamen: '/tentamen/oefententamen'
 
 # ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
