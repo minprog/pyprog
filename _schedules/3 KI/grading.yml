@@ -21,12 +21,12 @@ grades:
             advanced_python: integer
 
     # handmatig af te vinken, geen automatische controle
-    oefentoets:
-        type: pass
-        subgrades:
-            meegedaan: boolean
-        calculation: meegedaan
-        hide_calculated: true
+    # oefentoets:
+    #     type: pass
+    #     subgrades:
+    #         meegedaan: boolean
+    #     calculation: meegedaan
+    #     hide_calculated: true
 
     # bij hertentamen vervallen alle eerdere tentamencijfers
     hertentamen:

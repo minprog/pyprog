@@ -50,6 +50,9 @@ grades:
     tutorial_strings: *werkcollege
     tutorial_transformatie: *werkcollege
     tutorial_lists: *werkcollege
+
+    oefentoets: *werkcollege
+
     tutorial_collections: *werkcollege
     tutorial_coll_functions: *werkcollege
     tutorial_cc: *werkcollege
