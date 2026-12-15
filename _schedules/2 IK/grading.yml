@@ -185,7 +185,7 @@ module_6:
         interleave: 1
 
 module_7:
-    show_overview: true
+    show_progress: true
     deadline: 18/10/26 17:00
     submits:
         banner: 1
@@ -195,7 +195,7 @@ module_7:
         special_sort: 1
 
 challenges:
-    show_overview: true
+    show_progress: true
     # deadline: 12/10/26 17:00
     submits:
         kalender: 1
@@ -206,7 +206,7 @@ challenges:
         virus: 1
 
 week_9:
-    show_overview: true
+    show_progress: true
     deadline: 31/10/25 17:00
     submits:
         collection_functions: 1
@@ -215,14 +215,14 @@ week_9:
         indexer: 1
 
 week_10:
-    show_overview: true
+    show_progress: true
     deadline: 9/11/25 17:00
     submits:
         # eca2csv: 1  # werkcollege
         klimaat: 1
 
 week_11:
-    show_overview: true
+    show_progress: true
     deadline: 16/11/25 17:00
     submits:
         # queue: 1  # werkcollege
@@ -233,7 +233,7 @@ week_11:
         times: 1
 
 week_12:
-    show_overview: true
+    show_progress: true
     deadline: 23/11/25 17:00
     submits:
         cards: 1
@@ -244,13 +244,13 @@ week_12:
         vocabulary_trainer: 1
 
 week_13/14:
-    show_overview: true
+    show_progress: true
     deadline: 12/12/25 17:00
     submits:
         adventure: 1
 
 challenges2:
-    show_overview: true
+    show_progress: true
     submits:
         kunstroof: 1
         war: 1
