@@ -186,7 +186,7 @@ challenges:
         kunstroof: 1
 
 oefentoetsen:
-    show_progress: true
+    show_overview: true
     submits:
         # checkup: 1
         oefentoets: 1
