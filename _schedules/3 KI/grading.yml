@@ -57,6 +57,7 @@ tentamens:
 werkcolleges:
     show_progress: true
     type: points
+    maximum: 6
     submits:
         tutorial_formules: 0.5
         tutorial_loops: 0.5
@@ -74,10 +75,6 @@ werkcolleges:
         # ntb_2: 0.5
         # ntb_3: 0.5
         #
-alternatief_werkcollege:
-    show_progress: true
-    type: points
-    submits:
         alternatief_5a: 0.5
         alternatief_5b: 0.5
         alternatief_6a: 0.5
