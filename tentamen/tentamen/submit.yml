@@ -29,6 +29,8 @@ buttons:
                 'sorted', 'reversed', 'min', 'max', 'abs', 'map', 'zip', 'all', 'any', 'eval',
             }
             forbidden_imports = {'math', 'decimal'}
+            # slicing is alleen in deel 1 verboden, en sum alleen in balance_index
+            is_part_1 = '<filename>' == 'tentamen_deel_1'
             old_typing = ['Optional', 'List[', 'Tuple[', 'Dict[', 'Set[']
             found = []
 
@@ -37,16 +39,27 @@ buttons:
                 found.append((node.lineno, f"!! {text} op regel {node.lineno}:\n{line}"))
 
             class Visitor(ast.NodeVisitor):
-                function_depth = 0
+                function_names: list[str] = []
 
                 def visit_Attribute(self, node: ast.Attribute):
-                    if node.attr in forbidden_methods:
+                    # de class Agenda heeft zelf een methode count
+                    own_count = (node.attr == 'count' and isinstance(node.value, ast.Name)
+                                 and node.value.id == 'self')
+                    if node.attr in forbidden_methods and not own_count:
                         report(node, f"Je mag de methode {node.attr} niet gebruiken")
                     self.generic_visit(node)
 
                 def visit_Call(self, node: ast.Call):
                     if isinstance(node.func, ast.Name) and node.func.id in forbidden_builtins:
                         report(node, f"Je mag de functie {node.func.id} niet gebruiken")
+                    if (is_part_1 and isinstance(node.func, ast.Name) and node.func.id == 'sum'
+                            and 'balance_index' in self.function_names):
+                        report(node, "Je mag de functie sum niet gebruiken in balance_index")
+                    self.generic_visit(node)
+
+                def visit_Slice(self, node: ast.Slice):
+                    if is_part_1:
+                        report(node, "Je mag geen slicing gebruiken")
                     self.generic_visit(node)
 
                 def visit_Try(self, node: ast.Try):
@@ -63,12 +76,14 @@ buttons:
                         report(node, f"Je mag {node.module} niet importeren")
 
                 def visit_FunctionDef(self, node: ast.FunctionDef):
-                    self.function_depth += 1
+                    self.function_names.append(node.name)
                     self.generic_visit(node)
-                    self.function_depth -= 1
+                    self.function_names.pop()
 
                 def visit_Name(self, node: ast.Name):
-                    if self.function_depth > 0 and node.id in ('print', 'input'):
+                    # de methode print_day moet juist wel printen
+                    may_print = node.id == 'print' and 'print_day' in self.function_names
+                    if self.function_names and node.id in ('print', 'input') and not may_print:
                         report(node, f"{node.id} hoort niet gebruikt te worden in je uitwerking van de opgaven")
 
                 def _comprehension(self, node: ast.expr):
@@ -116,8 +131,60 @@ buttons:
         # Reimport from updated source
         mod = importlib.import_module(modname)
 
-        # Run doctests
-        doctest.testmod(mod, verbose=True)
+        try:
+            # Remember the order in which functions and methods were written
+            order = [modname]
+            for name, obj in vars(mod).items():
+                order.append(f"{modname}.{name}")
+                if isinstance(obj, type):
+                    for method in vars(obj):
+                        order.append(f"{modname}.{name}.{method}")
+
+            # Run doctests and collect one table row per function or method
+            rows = [("functie of methode", "aantal >>>", "resultaat")]
+            failures = []
+            runner = doctest.DocTestRunner(verbose=False)
+            tests = doctest.DocTestFinder(exclude_empty=False).find(mod)
+            tests.sort(key=lambda t, order=order: order.index(t.name) if t.name in order else len(order))
+            for t in tests:
+                name = t.name.removeprefix(modname + ".")
+                is_function = t.name != modname and not isinstance(vars(mod).get(name), type)
+                count = len(t.examples)
+                if count == 0 and not is_function:
+                    continue
+                failed = runner.run(t, out=failures.append).failed
+                if count == 0:
+                    result = "geen doctests"
+                elif failed == 0:
+                    result = "goed"
+                else:
+                    result = f"{failed} fout"
+                rows.append((name, str(count), result))
+
+            # Build the table, and then the details of everything that went wrong
+            lines = []
+            if len(rows) == 1:
+                lines.append("Nog geen functies gevonden.")
+            else:
+                width = max(len(row[0]) for row in rows)
+                for name, count, result in rows:
+                    lines.append(f"{name:<{width}} | {count:>10} | {result}")
+                lines.insert(1, "-" * width + "-+-" + "-" * 10 + "-+-" + "-" * 13)
+                if failures:
+                    lines.append("\nDetails van de fouten:")
+                    lines.append("".join(failures))
+            report = "\n".join(lines)
+        except ValueError as e:
+            # doctest cannot read a docstring, for example because of its indentation
+            report = f"!! Een van je doctests is niet goed opgeschreven:\n{e}"
+        except Exception:
+            # Show the standard output of doctest if the table cannot be made
+            report = None
+
+        if report is None:
+            doctest.testmod(mod, verbose=True)
+        else:
+            print(report)
 check:
     tool: checkpy
     repo: minprog/python-tentamen-checks
