@@ -19,6 +19,7 @@ grades:
         subgrades:
             python: integer
             advanced_python: integer
+        calculation: python + advanced_python
 
     # handmatig af te vinken, geen automatische controle
     # oefentoets:
