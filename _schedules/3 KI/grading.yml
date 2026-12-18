@@ -41,11 +41,11 @@ grades:
 calculation:
     # Totaal 28 punten: tentamen 22 + werkcolleges 6.
     eindcijfer:
-        werkcolleges?: 6
+        werkcolleges: 6
         python: 11
         advanced_python: 11
     herkansing:
-        werkcolleges?: 6
+        werkcolleges: 6
         hertentamen: 22
 
 tentamens:
